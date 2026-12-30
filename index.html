@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Facebook Account</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="theme-dropdown-container">
+    <button class="sound-trigger-btn" id="soundBtn" type="button" aria-label="Sound toggle" title="Sound On/Off">
+      <i class="fas fa-volume-up"></i>
+    </button>
+    <button class="theme-trigger-btn" id="modeBtn" type="button" aria-label="Theme menu">
+      <i class="fas fa-moon"></i>
+    </button>
+    <div class="theme-menu" id="themeMenu">
+      <div class="theme-option active-selection" data-theme="light">
+        <i class="fas fa-sun"></i><span>Light Mode</span>
+      </div>
+      <div class="theme-option" data-theme="dark">
+        <i class="fas fa-moon"></i><span>Dark Mode</span>
+      </div>
+      <div class="theme-option refresh-option" id="refreshBtn">
+        <i class="fas fa-rotate-right"></i><span>Refresh</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <!-- Home Tab -->
+    <div id="homeTab" class="tab-content active">
+      <div class="profile-card">
+        <img src="https://yourimageshare.com/ib/xLkWfAtktd.jpg" alt="Profile Picture" class="profile-img" data-img-key="profile">
+        <h2 class="profile-name">Ali Afser Asabid</h2>
+        <p class="profile-bio">Jharan Memorial Kinder Garten & Residential School.</p>
+      </div>
+
+      <div class="nav-container">
+        <a href="https://www.facebook.com/share/1e2EGjRWdx/" target="_blank" rel="noopener noreferrer" class="nav-item">
+          <div class="nav-left"><i class="fab fa-facebook"></i><span>Facebook</span></div>
+          <span class="counter-badgefb">5K</span>
+        </a>
+
+        <a href="https://www.youtube.com/@aliafser-2" target="_blank" class="nav-item">
+          <div class="nav-left"><i class="fab fa-youtube"></i><span>YouTube</span></div>
+          <span class="counter-badgeyt">10K</span>
+        </a>
+
+        <a href="https://www.instagram.com/aliafsarashabid?gwpx=OTVoNmtiNWQyM3B4" target="_blank" class="nav-item">
+          <div class="nav-left"><i class="fab fa-instagram"></i><span>Instagram</span></div>
+          <span class="counter-badgeig">2K</span>
+        </a>
+
+        <a href="https://wa.me/message/4UKZ3G3P33I4K1" target="_blank" rel="noopener noreferrer" class="nav-item">
+          <div class="nav-left"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></div>
+          <span class="counter-badgewa">Chat</span>
+        </a>
+
+        <button type="button" class="nav-item contact-btn" id="openFormBtn">
+          <div class="nav-left"><i class="fas fa-envelope"></i><span>Contact Me</span></div>
+          <span class="counter-badgecontact">Send</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- My Gallery Tab -->
+    <div id="galleryTab" class="tab-content">
+      <div class="gallery-container">
+        <h3 class="gallery-title">My Gallery (20)</h3>
+
+        <div class="gallery-filters" role="tablist" aria-label="Gallery filters">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="campus">Campus</button>
+          <button type="button" class="filter-pill" data-filter="events">Events</button>
+          <button type="button" class="filter-pill" data-filter="classes">Classes</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Picker for Instant Image Change -->
+  <input type="file" id="imagePickerInput" accept="image/*" hidden>
+
+  <!-- Gallery Preview Lightbox Modal -->
+  <div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+    <div class="lightbox-card" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox-header">
+        <span class="lightbox-title" id="lightboxTitle">Project 1</span>
+        <div class="lightbox-actions">
+          <button type="button" class="lightbox-del-btn" id="lightboxDelBtn">
+            <i class="fas fa-trash"></i>
+            <span>Del</span>
+          </button>
+          <button type="button" class="lightbox-lock-btn" id="lightboxLockBtn" aria-label="Lock or unlock actions" title="Lock/Unlock">
+            <i class="fas fa-lock"></i>
+          </button>
+          <button type="button" class="lightbox-change-btn" id="lightboxChangeBtn">
+            <i class="fas fa-image"></i>
+            <span>Change</span>
+          </button>
+          <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="del-pass-bar" id="delPassBar" aria-hidden="true">
+        <input type="password" id="delPassInput" placeholder="Password" autocomplete="off">
+        <button type="button" class="del-pass-toggle" id="delPassToggle" aria-label="Show or hide password">
+          <i class="fas fa-eye"></i>
+        </button>
+        <button type="button" class="del-pass-confirm" id="delPassConfirm">OK</button>
+        <button type="button" class="del-pass-close" id="delPassClose" aria-label="Close password bar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img src="" alt="Photo Preview" id="lightboxImg">
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Popup -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box">
+      <div class="popup-header">
+        <h3>Send Message</h3>
+        <i class="fas fa-times close-btn" id="closeFormBtn"></i>
+      </div>
+      <div class="popup-actions">
+        <a href="tel:+8801718142377" class="popup-action-btn" id="popupCallBtn">
+          <i class="fas fa-phone-alt"></i>
+          <span>Call</span>
+        </a>
+        <a href="https://maps.google.com/?q=Nageshwari,Kurigram,Bangladesh" target="_blank" rel="noopener noreferrer" class="popup-action-btn" id="popupMapBtn">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Map</span>
+        </a>
+      </div>
+      <form action="#" class="contact-form" id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message..." rows="4" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation (Home & My Gallery) -->
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <button type="button" class="bottom-item active" data-tab="homeTab" id="homeNavBtn">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </button>
+    <button type="button" class="bottom-item" data-tab="galleryTab" id="galleryNavBtn">
+      <i class="fas fa-images"></i>
+      <span>My Gallery</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const galleryBtn = document.getElementById('galleryNavBtn');
+      const homeBtn = document.getElementById('homeNavBtn');
+      const openFormBtn = document.getElementById('openFormBtn');
+      const closeFormBtn = document.getElementById('closeFormBtn');
+      const popupOverlay = document.getElementById('popupOverlay');
+      const modeBtn = document.getElementById('modeBtn');
+      const themeMenu = document.getElementById('themeMenu');
+      const refreshBtn = document.getElementById('refreshBtn');
+
+      function openTabFallback(tabId, activeBtn) {
+        const target = document.getElementById(tabId);
+        if (!target) return;
+        document.querySelectorAll('.tab-content').forEach((el) => el.classList.remove('active'));
+        document.querySelectorAll('.bottom-item').forEach((el) => el.classList.remove('active'));
+        target.classList.add('active');
+        if (activeBtn) activeBtn.classList.add('active');
+        if (tabId === 'galleryTab' && typeof window.__renderGalleryFallback === 'function') {
+          window.__renderGalleryFallback();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      galleryBtn?.addEventListener('click', () => {
+        setTimeout(() => {
+          const galleryTab = document.getElementById('galleryTab');
+          if (galleryTab && !galleryTab.classList.contains('active')) {
+            openTabFallback('galleryTab', galleryBtn);
+          }
+        }, 50);
+      });
+
+      homeBtn?.addEventListener('click', () => {
+        setTimeout(() => {
+          const homeTab = document.getElementById('homeTab');
+          if (homeTab && !homeTab.classList.contains('active')) {
+            openTabFallback('homeTab', homeBtn);
+          }
+        }, 50);
+      });
+
+      openFormBtn?.addEventListener('click', () => {
+        setTimeout(() => {
+          if (popupOverlay && !popupOverlay.classList.contains('show')) {
+            popupOverlay.classList.add('show');
+          }
+        }, 50);
+      });
+
+      closeFormBtn?.addEventListener('click', () => {
+        popupOverlay?.classList.remove('show');
+      });
+
+      popupOverlay?.addEventListener('click', (e) => {
+        if (e.target === popupOverlay) {
+          popupOverlay.classList.remove('show');
+        }
+      });
+
+      function applyThemeFallback(mode) {
+        const isDark = mode === 'dark';
+        document.body.classList.toggle('dark-mode', isDark);
+        const icon = modeBtn?.querySelector('i');
+        if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        document.querySelectorAll('.theme-option[data-theme]').forEach((opt) => {
+          opt.classList.toggle('active-selection', opt.dataset.theme === mode);
+        });
+        try {
+          localStorage.setItem('themeMode', mode);
+        } catch {}
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('themeMode');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          applyThemeFallback(savedTheme);
+        }
+      } catch {}
+
+      modeBtn?.addEventListener('click', (e) => {
+        setTimeout(() => {
+          if (themeMenu && !themeMenu.classList.contains('show')) {
+            e.stopPropagation();
+            themeMenu.classList.add('show');
+          }
+        }, 40);
+      });
+
+      document.querySelectorAll('.theme-option[data-theme]').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const mode = opt.dataset.theme;
+          setTimeout(() => {
+            const shouldBeDark = mode === 'dark';
+            if (document.body.classList.contains('dark-mode') !== shouldBeDark) {
+              applyThemeFallback(mode);
+            }
+            themeMenu?.classList.remove('show');
+          }, 40);
+        });
+      });
+
+      refreshBtn?.addEventListener('click', () => location.reload());
+    })();
+  </script>
+</body>
+
+</html>
